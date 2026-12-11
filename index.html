@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVA SPACE | Deep Space Observatory & Planetary Explorer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated Starfield & Nebula Canvas -->
+    <canvas id="starfield"></canvas>
+    <div class="nebula-glow nebula-1"></div>
+    <div class="nebula-glow nebula-2"></div>
+
+    <!-- Navigation -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">✦</span>
+                <span>NOVA<span class="accent">SPACE</span></span>
+            </a>
+            <nav class="nav-links" id="navLinks">
+                <a href="#solar-system">Solar System</a>
+                <a href="#planets">Planets</a>
+                <a href="#missions">Missions</a>
+                <a href="#astronauts">Astronauts</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#news">News</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="btn-outline" id="launchTelemetryBtn">Live Telemetry</button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="badge">DEEP SPACE OBSERVATORY • LIVE FEED</div>
+            <h1 class="hero-title">BEYOND THE <br><span class="gradient-text">EVENT HORIZON</span></h1>
+            <p class="hero-subtitle">Explore our cosmic neighborhood in real-time. Analyze planetary telemetry, track active deep-space missions, and witness the grandeur of the universe.</p>
+            <div class="hero-cta">
+                <a href="#solar-system" class="btn-primary">Launch Solar Map</a>
+                <a href="#planets" class="btn-secondary">Explore Catalog</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-val" data-target="8">0</span>
+                    <span class="stat-label">Major Planets</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-val" data-target="290">0</span>
+                    <span class="stat-label">Known Moons</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-val" data-target="42">0</span>
+                    <span class="stat-label">Active Probes</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Solar System Visualization -->
+    <section class="section solar-section" id="solar-system">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="section-tag">INTERACTIVE ORBITAL SIMULATOR</span>
+                    <h2>The Solar System</h2>
+                </div>
+                <div class="solar-controls">
+                    <button class="control-btn active" id="toggleOrbitBtn">Pause Orbits</button>
+                    <div class="speed-control">
+                        <label for="speedSlider">Orbit Speed</label>
+                        <input type="range" id="speedSlider" min="0.2" max="4" step="0.2" value="1">
+                    </div>
+                    <button class="control-btn" id="toggleLabelsBtn">Hide Labels</button>
+                </div>
+            </div>
+
+            <div class="solar-stage-wrapper">
+                <div class="solar-stage" id="solarStage">
+                    <!-- Sun -->
+                    <div class="sun" data-planet="sun" title="The Sun">
+                        <div class="sun-corona"></div>
+                    </div>
+                    <!-- Orbits & Planets rendered via JS -->
+                </div>
+                <div class="solar-hud" id="solarHud">
+                    <p>Click any celestial body to inspect orbital telemetry and surface metrics.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Planets Catalog -->
+    <section class="section" id="planets">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="section-tag">PLANETARY ARCHIVE</span>
+                    <h2>Worlds of Our System</h2>
+                </div>
+                <div class="filter-bar">
+                    <div class="search-box">
+                        <input type="text" id="planetSearch" placeholder="Search planet or feature...">
+                    </div>
+                    <div class="filter-pills" id="planetFilters">
+                        <button class="pill active" data-filter="all">All Worlds</button>
+                        <button class="pill" data-filter="terrestrial">Terrestrial</button>
+                        <button class="pill" data-filter="gas-giant">Gas Giants</button>
+                        <button class="pill" data-filter="ice-giant">Ice Giants</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="planets-grid" id="planetsGrid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Space Exploration Missions -->
+    <section class="section dark-alt" id="missions">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="section-tag">FLEET COMMAND</span>
+                    <h2>Exploration Missions</h2>
+                </div>
+                <div class="filter-pills" id="missionFilters">
+                    <button class="pill active" data-status="all">All Missions</button>
+                    <button class="pill" data-status="Active">Active</button>
+                    <button class="pill" data-status="Upcoming">Upcoming</button>
+                    <button class="pill" data-status="Completed">Completed</button>
+                </div>
+            </div>
+
+            <div class="missions-grid" id="missionsGrid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Astronaut Profiles -->
+    <section class="section" id="astronauts">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="section-tag">VANGUARD CORPS</span>
+                    <h2>Commanders & Pioneers</h2>
+                </div>
+            </div>
+
+            <div class="astronauts-grid" id="astronautsGrid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Space Image Gallery -->
+    <section class="section dark-alt" id="gallery">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="section-tag">DEEP FIELD CAPTURE</span>
+                    <h2>Cosmic Gallery</h2>
+                </div>
+                <div class="filter-pills" id="galleryFilters">
+                    <button class="pill active" data-cat="all">All Captures</button>
+                    <button class="pill" data-cat="nebula">Nebulae</button>
+                    <button class="pill" data-cat="galaxy">Galaxies</button>
+                    <button class="pill" data-cat="surface">Planetary</button>
+                </div>
+            </div>
+
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Astronomy News -->
+    <section class="section" id="news">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="section-tag">TRANSMISSIONS</span>
+                    <h2>Astronomy Dispatches</h2>
+                </div>
+            </div>
+
+            <div class="news-grid" id="newsGrid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <span class="logo-icon">✦</span>
+                    <span>NOVA<span class="accent">SPACE</span></span>
+                </a>
+                <p>Advancing humanity's cosmic perspective through high-precision telemetry, deep-sky imaging, and planetary science.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Observatory</h4>
+                <a href="#solar-system">Solar Simulator</a>
+                <a href="#planets">Planetary Catalog</a>
+                <a href="#missions">Active Fleet</a>
+            </div>
+            <div class="footer-links">
+                <h4>Archives</h4>
+                <a href="#astronauts">Flight Crew</a>
+                <a href="#gallery">JWST & Hubble Captures</a>
+                <a href="#news">Research Dispatches</a>
+            </div>
+            <div class="footer-newsletter">
+                <h4>Telemetry Alerts</h4>
+                <p>Receive notifications for solar flares, meteor showers, and mission milestones.</p>
+                <form id="newsletterForm" class="newsletter-form">
+                    <input type="email" id="newsletterEmail" placeholder="Enter your email" required>
+                    <button type="submit" class="btn-primary">Subscribe</button>
+                </form>
+                <span class="form-feedback" id="newsletterFeedback"></span>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 NOVA SPACE Observatory. All orbital coordinates synchronized.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Detail Modal -->
+    <div class="modal-backdrop" id="detailModal" aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-modal="true">
+            <button class="modal-close" id="modalCloseBtn" aria-label="Close Modal">&times;</button>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamic Modal Content -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
